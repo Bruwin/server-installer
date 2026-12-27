@@ -6,16 +6,19 @@ Unattended Debian 13 (trixie) installer ISO for Bruwin's home server **bazzite**
 ## Download (release v1.0-debian-13.8.0)
 
 - Release page: https://github.com/Bruwin/bazzite-installer/releases/tag/v1.0-debian-13.8.0
-- ISO: `bazzite-debian-13.8.0-amd64-autoinstall.iso` (796,917,760 bytes = 760.0 MiB)
+- ISO (796,917,760 bytes = 760.0 MiB): https://gofile.io/d/li2g1b0w
 - SHA-256: `72cf5165facf837c10c47d2f19b89cd995dd316bfc4a713cefa855da640b7343`
-- `INSTALL-CARD.txt` - short install card (also a release asset)
-- `bazzite-installer-src.tar.gz` - full source snapshot: `preseed/`, `iso/`, `tools/`, `docs/` (also a release asset)
+- `.sha256`, `INSTALL-CARD.txt`, `bazzite-installer-src.tar.gz` (full source): https://gofile.io/d/czrpFgfW
+
+The gofile links are a guest-upload mirror and can expire after some days of
+inactivity. The release page and this repo stay. Check the ISO against the
+SHA-256 above.
 
 ## Build and test
 
 - Build: `tools/build-iso.sh` (fetches and verifies Debian 13.8.0 netinst against SHA256SUMS + GPG, embeds the preseed, packs a BIOS+UEFI hybrid ISO, scans it)
 - Test: `tools/qemu-test.sh bios` and `tools/qemu-test.sh uefi` (unattended install in QEMU with 128 GB + 2 TB + bystander disks, then boot, login, checks)
-- Full documentation: `docs/README.md` in the source tarball (install steps, first-boot checklist, how to change hostname/user/disks, how to rebuild)
+- Full documentation: `docs/README.md` in `bazzite-installer-src.tar.gz` (install steps, first-boot checklist, how to change hostname/user/disks, how to rebuild)
 
 ## Source layout
 
